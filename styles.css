@@ -151,7 +151,7 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: 50% 50%;
   filter: grayscale(1) contrast(0.94);
   animation: photo-arrive 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -505,13 +505,49 @@ button {
     max-width: 48vw;
   }
 }
-/* Give the supplied portrait more presence on phones while retaining the card's one-screen height. */
+/* Keep the full portrait visible at a larger mobile width. */
 @media (max-width: 700px) {
   .portrait {
-    width: min(82vw, 340px);
+    width: min(90vw, 560px);
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
   }
   .portrait img {
-    object-fit: cover;
-    object-position: 50% 50% !important;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .experience {
+    height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+  .experience.is-open {
+    display: block;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 58px));
+  }
+  .is-open .greeting {
+    height: auto;
+    max-height: none;
+    width: min(100%, 500px);
+    margin: 0 auto;
+    grid-template-rows: auto auto auto auto auto;
+    align-content: start;
   }
 }
